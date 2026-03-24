@@ -1,0 +1,48 @@
+.search-results-page{
+    padding: 20px 16px 60px;
+}
+.search-results-title{
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+}
+
+.search-results-title span{
+    color: var(--spice);
+}
+.search-results-count{
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+.search-state{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 16px;
+    text-align: center;
+    color: var(--muted);
+    gap: 10px;
+}
+
+.search-state--error{
+    color: var(--spice)
+}
+.search-empty-icon{
+    font-size: 36px;
+    color: var(--groundnut);
+    margin-bottom: 8px;
+}
+.search-empty-sub{
+    font-size: 13px;
+    color: #aaaaaa;
+}
+
+.search-results-grid{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
