@@ -19,3 +19,35 @@ export const searchRecipes = async (term) => {
     console.log("Searched recipes", response.data);
     return response.data;
 }
+
+export const getRecipeById = async (id) => {
+    const response = await axiosInstance.get(`/Recipes/${id}`)
+    return response.data
+}
+
+export const getRatingDistribution = async (recipeId) => {
+    const response = await axiosInstance.get(`/recipes/${recipeId}/ratings/distribution`)
+    return response.data
+}
+
+export const submitRating = async(recipeId, score) => {
+    const response = await axiosInstance.post(`/recipes/${recipeId}/ratings?score=${score}`)
+    return response.data
+}
+
+export const toggleLike = async (recipeId) => {
+    const response = await axiosInstance.post(`/recipes/${recipeId}/likes/toggle`)
+    return response.data
+}
+export const getComments = async (recipeId) => {
+    const response = await axiosInstance.get(`/recipes/${recipeId}/comments`)
+    return response.data
+}
+
+export const addComment = async (recipeId, content, parentCommentId = null) => {
+    const response = await axiosInstance.post(`/recipes/${recipeId}/comments`, {
+        content,
+        parentCommentId
+    })
+    return response.data
+}

@@ -10,6 +10,7 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import RecipeDetailPage from "./pages/RecipeDetailPage";
 
 
 
@@ -50,6 +51,10 @@ function App() {
     localStorage.removeItem('cameats_user');
     setCurrentUser(null);
   }
+
+  useEffect(() => {
+    window.__cameats_logout = handleLogout
+  }, [handleLogout])
 
   function openOverlay(){
     setIsOverlayOpen(true)
@@ -96,6 +101,7 @@ function App() {
               <Route  path="/search" element={<SearchResultsPage />}/>
               <Route  path="/forgot-password" element={<ForgotPassword />}/>
               <Route  path="/reset-password" element={<ResetPassword />}/>
+              <Route  path="/recipes/:id" element={<RecipeDetailPage currentUser={currentUser} />}/>
               <Route  path="/login" element={<LoginPage onLoginSuccess={handleLoginSuccess}/>}/>
               <Route  path="/register" element={<RegisterPage onLoginSuccess={handleLoginSuccess}/>}/>
               

@@ -40,7 +40,7 @@ const RecipesPage = ({categories}) => {
     }, [categoryId, sort]);
 
     function handleCardClick(id){
-        navigate(`recipes/${id}`);
+        navigate(`/recipes/${id}`);
     }
   return (
     <div className='recipes-page'>

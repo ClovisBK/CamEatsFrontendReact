@@ -1,0 +1,124 @@
+.auth-modal-backdrop{
+    position: fixed;
+    inset: 0;
+    background-color: rgba(28, 28, 28, 0.6);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.auth-modal {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 32px 24px;
+  width: 100%;
+  max-width: 360px;
+  position: relative;
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.auth-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #888888;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.auth-modal-close:hover {
+  background-color: #F2E8D5;
+  color: #1C1C1C;
+}
+
+.auth-modal-icon {
+  width: 56px;
+  height: 56px;
+  background-color: rgba(199, 91, 42, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 22px;
+  color: #C75B2A;
+}
+
+.auth-modal-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #1C1C1C;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.auth-modal-message {
+  font-size: 14px;
+  color: #888888;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.auth-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-modal-btn-primary {
+  display: block;
+  text-align: center;
+  background-color: #C75B2A;
+  color: #ffffff;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.auth-modal-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.auth-modal-btn-outline {
+  display: block;
+  text-align: center;
+  background-color: transparent;
+  color: #C75B2A;
+  border: 1.5px solid #C75B2A;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.auth-modal-btn-outline:hover {
+  background-color: rgba(199, 91, 42, 0.05);
+}

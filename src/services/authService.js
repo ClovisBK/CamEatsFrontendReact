@@ -1,4 +1,4 @@
-import axios from "axios"
+
 import axiosInstance from "../api/axiosInstance"
 
 export const loginUser = async (email, password) => {
@@ -6,7 +6,6 @@ export const loginUser = async (email, password) => {
         email,
         password
     });
-    console.log("Login response", response.data)
     return response.data;
 }
 

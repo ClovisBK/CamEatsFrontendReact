@@ -21,7 +21,7 @@ const LoginPage = ({onLoginSuccess}) => {
     try{
       const data = await loginUser(email, password);
       const decoded = decodeToken(data.accessToken)
-      console.log('Decode token', decoded);
+      
 
       const user = {
         id: decoded.sub,

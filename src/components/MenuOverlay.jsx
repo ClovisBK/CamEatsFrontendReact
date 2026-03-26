@@ -11,7 +11,7 @@ const categoryIcons = {
 }
 const defaultIcon = 'fa-solid fa-utensils'
 
-const MenuOverlay = ({isOpen, focusSearch, onClose, categories}) => {
+const MenuOverlay = ({isOpen, focusSearch, onClose, categories, currentUser, onLogout}) => {
     const searchRef = useRef(null)
     const navigate = useNavigate();
     const [searchTerm, setSearchTerm] = useState('');
@@ -160,8 +160,17 @@ const MenuOverlay = ({isOpen, focusSearch, onClose, categories}) => {
         <hr  className='divider'/>
 
         <div className='overlay-auth'>
-            <Link to="/login" className='btn-primary' onClick={onClose}>Sign in</Link>
-            <Link to="/register" className='btn-outline' onClick={onClose}>Create account</Link>
+            {currentUser ? (
+                <button className='btn-outline' onClick={() => {onLogout(); onClose();}}>
+                    <i className='fa-solid fa-right-from-bracket'></i>Logout
+                </button>
+            ) : (
+                <>
+                    <Link to="/login" className='btn-primary' onClick={onClose}>Sign in</Link>
+                     <Link to="/register" className='btn-outline' onClick={onClose}>Create account</Link>
+                </>
+            )}
+            
         </div>
         <hr  className='divider'/>
 

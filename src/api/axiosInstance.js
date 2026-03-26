@@ -14,4 +14,18 @@ axiosInstance.interceptors.request.use(
     },
     (error) => Promise.reject(error)
 );
+
+// Interceptor for clearing expired tokens
+axiosInstance.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        if(error.response?.status === 401){
+            localStorage.removeItem(çameats_token)
+            localStorage.removeItem(çameats_user)
+            window.__cameats_logout?.()
+            window.dispatchEvent(new CustomEvent('session-expired'))
+        }
+        return Promise.reject(error)
+    }
+)
 export default axiosInstance;
