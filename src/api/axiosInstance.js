@@ -20,8 +20,8 @@ axiosInstance.interceptors.response.use(
     (response) => response,
     (error) => {
         if(error.response?.status === 401){
-            localStorage.removeItem(çameats_token)
-            localStorage.removeItem(çameats_user)
+            localStorage.removeItem('cameats_token')
+            localStorage.removeItem('cameats_user')
             window.__cameats_logout?.()
             window.dispatchEvent(new CustomEvent('session-expired'))
         }
