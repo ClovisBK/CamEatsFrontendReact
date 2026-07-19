@@ -1,50 +1,8 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { getRecipes, getCategories } from '../services/recipeService'
+import { getRecipes, getCategories, getLatestRecipes } from '../services/recipeService'
 import './styles/HomePage.css'
 
-const latestRecicipes = [
-    {id: 1,
-     name: "Nodle and porish",
-     time: "45 min",
-     rating: "4.8",
-     tag: "Main dish",
-     tagType: "orange",
-     image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=90"
-    },
-    {id: 2,
-     name: "Eru soup",
-     time: "45 min",
-     rating: "4.8",
-     tag: "Soup",
-     tagType: "orange",
-     image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=90"
-    },
-    {id: 3,
-     name: "Koki beans",
-     time: "45 min",
-     rating: "4.8",
-     tag: "Main dish",
-     tagType: "green",
-     image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=90"
-    },
-    {id: 4,
-     name: "Achu soup",
-     time: "45 min",
-     rating: "4.9",
-     tag: "Soup",
-     tagType: "orange",
-     image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=90"
-    },
-    {id: 5,
-     name: "Nodle",
-     time: "45 min",
-     rating: "4.8",
-     tag: "Beverage",
-     tagType: "orange",
-     image: "https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=90"
-    },
-]
 
 const trendingRecipes = [
     {
@@ -89,22 +47,63 @@ const HomePage = ({categories}) => {
 
     const [activeChip, setActiveChip] = useState('');
     const [allRecipes, setAllRecipes] = useState([]);
+    const [latestRecipes, setLatestRecipes] = useState([]);
     const [error, setError] = useState('');
+    const [hasMore, setHasMore] = useState(false)
+    const [loadingMore, setLoadingMore] = useState(false)
+    const [cursor, setCursor] = useState(null)
+    const bottomRef = useRef()
     const navigate = useNavigate();
 
 
-    const fetchRecipes = async () => {
-        try{
-            const data = await getRecipes();
-            setAllRecipes(data)
-        }catch{
-            setError("Failed to load products");
-        }
-    }
-    useEffect(() => {
-        fetchRecipes();
-    }, []);
 
+    // Initial fetch
+    useEffect(() => {
+        const fetchInitial = async () => {
+            try{
+                const data = await getRecipes()
+                setAllRecipes(data.recipes)
+                setCursor(data.nextCursor)
+                setHasMore(data.hasMore)
+            }catch{
+                setError('Failed to load recipes')
+            }
+        }
+        fetchInitial()
+    }, [])
+    // Fetch next batch
+
+    const fetchMore = useCallback(async () => {
+        if(loadingMore || !hasMore || !cursor) return 
+        setLoadingMore(true)
+        try{
+            const data = await getRecipes(null, null, cursor)
+            setAllRecipes(prev => [...prev, ...data.recipes])
+            setCursor(data.nextCursor)
+            setHasMore(data.hasMore)
+        }catch{
+        }finally{
+            setLoadingMore(false)
+        }
+    }, [loadingMore, hasMore, cursor])
+
+    // observer
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if(entries[0].isIntersecting) fetchMore()
+            },
+        {threshold: 0.1}
+        )
+        if(bottomRef.current) observer.observe(bottomRef.current)
+            return () => observer.disconnect()
+    }, [fetchMore])
+
+
+    useEffect(() => {
+        getLatestRecipes().then(setLatestRecipes).catch(() => {})
+    }, [])
     function handleChipClick(categoryId){
         setActiveChip(categoryId);
         if(categoryId !== ''){
@@ -156,23 +155,23 @@ const HomePage = ({categories}) => {
                 <Link to="/recipes?sort=latest">Seel all</Link>
             </div>
             <div className="scroll-cards">
-                {latestRecicipes.map((recipe) => (
+                {latestRecipes.map((recipe) => (
                     <article
                         key={recipe.id}
                         className='recipe-card scroll-card'
                         onClick={() => handleCardClick(recipe.id)}
                     >
                         <div className="card-image">
-                            <img src={recipe.image} alt={recipe.name} />
+                            <img src={recipe.imageUrl} alt={recipe.name} />
                         </div>
                         <div className="card-body">
                             <h3>{recipe.name}</h3>
                             <div className="card-meta">
-                                <span className='card-rating'>★ {recipe.rating}</span>
+                                <span className='card-rating'>★ {recipe.averageRating}</span>
                                 <span className='card-time'>{recipe.time}</span>
                             </div>
-                            <span className={`card-tag ${recipe.tagType}`}>
-                                {recipe.tag}
+                            <span className={`card-tag ${recipe.categoryName}`}>
+                                {recipe.categoryName}
                             </span>
                         </div>
                     </article>
@@ -237,6 +236,8 @@ const HomePage = ({categories}) => {
                 </article>
             ))}
           </div>
+          <div ref={bottomRef}/>
+          {loadingMore && <p className='recipes-loading-more'>Loading more...</p>}
       </section>
     </div>
   )

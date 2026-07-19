@@ -1,16 +1,28 @@
 import axiosInstance from "../api/axiosInstance"
 
-export const getRecipes = async (categoryId = null, sort = null) => {
+export const getRecipes = async (categoryId = null, sort = null, cursor = null) => {
     const params = {}
     if(categoryId) params.categoryId = categoryId;
     if(sort) params.sort = sort
+    if(cursor) params.cursor = cursor
     const response = await axiosInstance.get('/Recipes/Get-recipes', {params});
-    console.log(response.data);
-    return response.data.recipes;
+    return response.data
+}
+export const getRecipesByHealthCondition = async (healthConditionId) => {
+    const response = await axiosInstance.get('/Recipes/filter-by-health', {
+        params: {healthConditionId}
+    });
+
+    return response.data
 }
 export const getCategories = async () => {
     const response = await axiosInstance.get('/RecipeCategory/get-recipe-categories')
     console.log("Recipe categories",response.data);
+    return response.data;
+}
+
+export const getHealthConditions = async () => {
+    const response = await axiosInstance.get('/Recipes/health-conditions')
     return response.data;
 }
 
@@ -44,10 +56,57 @@ export const getComments = async (recipeId) => {
     return response.data
 }
 
+export const getLatestRecipes = async () => {
+    const response = await axiosInstance.get("/recipes/latest-recipes")
+    return response.data
+}
+
 export const addComment = async (recipeId, content, parentCommentId = null) => {
     const response = await axiosInstance.post(`/recipes/${recipeId}/comments`, {
         content,
         parentCommentId
     })
     return response.data
+}
+
+export const getIngredients = async () => {
+    const response = await axiosInstance.get('/Ingredients/Get-all-ingredients')
+    return response.data
+}
+export const getUnits = async () => {
+    const response = await axiosInstance.get('/IngredientUnits/Get-ingredient-units')
+    return response.data
+}
+export const createRecipe = async (formData) => {
+    const response = await axiosInstance.post('/Recipes/Add-recipe', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+    })
+    return response.data
+}
+
+export const updateRecipe = async (id, formData) => {
+    const response = await axiosInstance.put(`/Recipes/update-recipe/${id}`, formData, {
+        headers: {'Content-Type': 'multipart/form-data'}
+    });
+    return response.data;
+}
+
+export const toggleSaveRecipe = async (recipeId) =>{
+    const response = await axiosInstance.post(`SavedRecipes/toggle-save/${recipeId}`);
+    return response.data;
+}
+
+export const getSavedRecipes = async () => {
+    const response = await axiosInstance.get('SavedRecipes/my-saved-recipes');
+    return response.data;
+}
+
+export const getMyRecipes = async () => {
+    const response = await axiosInstance.get('/Recipes/my-recipes')
+    return response.data
+}
+
+export const checkIsRecipeSaved = async (recipeId) => {
+    const response = await axiosInstance.get(`SavedRecipes/is-saved${recipeId}`);
+    return response.data;
 }

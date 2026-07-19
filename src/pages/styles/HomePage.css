@@ -334,12 +334,16 @@
   .hero{
     height: 550px;
   }
+  .home-page{
+    max-width: 1000px;
+    margin: auto;
+  }
   .hero-title{
     font-size: 44px;
   }
   .hero-content{
     padding: 0 48px 48px;
-    max-width: 1200px;
+    max-width: 1000px;
   }
   .chips-wrapper{
     padding: 24px 48px 0;

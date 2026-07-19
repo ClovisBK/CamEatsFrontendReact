@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState} from 'react'
 import './styles/MenuOverlay.css'
 import { Link, useNavigate } from 'react-router-dom'
+import { hasRole } from '../utils/roles'
 
 const categoryIcons = {
     'Soups': 'fa-solid fa-bowl-food',
@@ -11,7 +12,7 @@ const categoryIcons = {
 }
 const defaultIcon = 'fa-solid fa-utensils'
 
-const MenuOverlay = ({isOpen, focusSearch, onClose, categories, currentUser, onLogout}) => {
+const MenuOverlay = ({isOpen, focusSearch, onClose, categories, healthConditions, currentUser, onLogout}) => {
     const searchRef = useRef(null)
     const navigate = useNavigate();
     const [searchTerm, setSearchTerm] = useState('');
@@ -56,6 +57,10 @@ const MenuOverlay = ({isOpen, focusSearch, onClose, categories, currentUser, onL
         navigate(`/recipes?categoryId=${categoryId}`)
         
     }
+    function handleHealthConditionClick(conditionId){
+        onClose();
+        navigate(`recipes?healthConditionId=${conditionId}`)
+    }
   return (
     <div className={`overlay ${isOpen ? 'overlay--open' : ''}`}>
         <div className='overlay-header'>
@@ -86,11 +91,17 @@ const MenuOverlay = ({isOpen, focusSearch, onClose, categories, currentUser, onL
             <i className='fa-solid fa-house'></i>
              Home
             </Link>
-            <Link to="#" className='nav-link' onClick={onClose}>
+            <Link to="/saved-recipes" className='nav-link' onClick={onClose}>
             <i className='fa-regular fa-heart'></i>
              Save recipes
             </Link>
-            <Link to="#" className='nav-link' onClick={onClose}>
+            {hasRole(currentUser, 'Contributor') && (
+                <Link to="/my-recipes" className='nav-link' onClick={onClose}>
+                    <i className='fa-solid fa-book-open'></i>
+                    My recipes
+                </Link>
+            )}
+            <Link to="/profile" className='nav-link' onClick={onClose}>
             <i className='fa-regular fa-user'></i>
              My Profile
             </Link>
@@ -110,8 +121,9 @@ const MenuOverlay = ({isOpen, focusSearch, onClose, categories, currentUser, onL
                         <span className='group-icon orange'>
                             <i className={categoryIcons[cat.name] || defaultIcon}></i>
                         </span>
-                    </span>
                     {cat.name}
+                    </span>
+                    <span className='count'>{cat.recipeCount}</span>
                 </button>
             ))}
         </div>
@@ -120,42 +132,22 @@ const MenuOverlay = ({isOpen, focusSearch, onClose, categories, currentUser, onL
 
         <div className='menu-group'>
             <p className='group-title'>Health & Diet</p>
-            <Link className='group-item' to="#" onClick={onClose}>
-                <span className='group-item-left'>
-                    <span className='group-icon green'>
-                        <i className='fa-solid fa-dumbbell'></i>
-                    </span>
-                    High Protien
-                </span>
-                <span className='count'>12</span>
-            </Link>
-            <Link className='group-item' to="#" onClick={onClose}>
-                <span className='group-item-left'>
-                    <span className='group-icon green'>
-                        <i className='fa-solid fa-heart-pulse'></i>
-                    </span>
-                    Diabetes friendly
-                </span>
-                <span className='count'>8</span>
-            </Link>
-            <Link className='group-item' to="#" onClick={onClose}>
-                <span className='group-item-left'>
-                    <span className='group-icon green'>
-                        <i className='fa-solid fa-fire-flame-curved'></i>
-                    </span>
-                    Low calorie
-                </span>
-                <span className='count'>11</span>
-            </Link>
-            <Link className='group-item' to="#" onClick={onClose}>
-                <span className='group-item-left'>
-                    <span className='group-icon green'>
-                        <i className='fa-solid fa-droplet-slash'></i>
-                    </span>
-                    Low sodium
-                </span>
-                <span className='count'>7</span>
-            </Link>
+
+             {healthConditions.map((condition) => (
+                    <button
+                        key={condition.id}
+                        className='group-item'
+                        onClick={() => handleHealthConditionClick(condition.id)}
+                    >
+                        <span className='group-item-left healths'>
+                            <span className='group-icon green'>
+                                <i className={condition.icon || 'fa-solid fa-heart'}></i>
+                            </span>
+                            {condition.name}
+                        </span>
+                        <span className='count health' >{condition.recipeCount}</span>
+                    </button>
+                ))}
         </div>
         <hr  className='divider'/>
 

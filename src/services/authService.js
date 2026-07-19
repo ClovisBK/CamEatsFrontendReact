@@ -23,6 +23,18 @@ export const forgotPassword = async (email) => {
     return response.data
 }
 
+export const getProfile = async () => {
+    const response = await axiosInstance.get('/Auth/profile')
+    return response.data
+}
+
+export const updateProfile = async (formData) => {
+    const response = await axiosInstance.put('/Auth/profile', formData, {
+        headers: {'Content-Type': 'multipart/form-data'}
+    })
+    return response.data
+}
+
 export const resetPassword = async (email, token, newPassword) => {
     const response = await axiosInstance.post('/Auth/reset-password',
          {

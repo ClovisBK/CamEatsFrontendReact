@@ -140,6 +140,7 @@
     font-size: 14px;
     color: var(--charcoal);
     transition: background-color 0.2s;
+    width: 100%;
 }
 .group-item:hover{
     background-color: var(--groundnut);
@@ -149,6 +150,7 @@
     align-items: center;
     gap: 12px;
 }
+
 .group-icon{
     width: 32px;
     height: 32px;

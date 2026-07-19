@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams, useLocation } from 'react-router-dom'
-import { addComment, getComments, getRatingDistribution, getRecipeById, submitRating, toggleLike } from '../services/recipeService'
+import { addComment, getComments, getRatingDistribution, getRecipeById, submitRating, toggleLike, toggleSaveRecipe } from '../services/recipeService'
 import './styles/RecipeDetailPage.css'
+import { hasRole } from '../utils/roles'
+import { Link } from 'react-router-dom'
 import AuthPromptModal from '../components/AuthPromtModal'
+import { formatQuantity } from '../utils/formatQuantity'
 const RecipeDetailPage = ({currentUser}) => {
     const {id} = useParams()
     const navigate = useNavigate()
@@ -19,6 +22,10 @@ const RecipeDetailPage = ({currentUser}) => {
     const [liked, setLiked] = useState(false)
     const [likeCount, setLikeCount] = useState(0)
     const [likeLoading, setLikeLoading] = useState(false)
+
+    const [saved, setSaved] = useState(false)
+    const [saveCount, setSavedCount] = useState(0)
+    const [saveLoading, setSaveLoading] = useState(false)
 
     // rating state
 
@@ -62,6 +69,7 @@ const RecipeDetailPage = ({currentUser}) => {
                 setComments(commentsData.comments || [])
                 setLiked(recipeData.userLiked)
                 setLikeCount(recipeData.likeCount)
+                setSaved(recipeData.userSaved)
                 setUserRating(recipeData.userRating || 0)
                 setAverageRating(recipeData.averageRating || 0)
                 setRatingCount(recipeData.ratingCount || 0)
@@ -74,7 +82,7 @@ const RecipeDetailPage = ({currentUser}) => {
         }
         fetchAll()
     }, [id])
-
+const canEdit = currentUser?.id == recipe?.createdBy?.id && hasRole(currentUser, 'Contributor')
     async function handleLike() {
         if(!currentUser){
         
@@ -90,6 +98,23 @@ const RecipeDetailPage = ({currentUser}) => {
 
         }finally{
             setLikeLoading(false)
+        }
+    }
+
+    async function handleSave(){
+        if(!currentUser){
+            showAuthModal('Sign in to save this recipe')
+            return
+        }
+        setSaveLoading(true)
+        try{
+            const data = await toggleSaveRecipe(id)
+            setSaved(data.isSaved)
+            setSavedCount(data.saveCount)
+        }catch{
+
+        }finally{
+            setSaveLoading(false)
         }
     }
 
@@ -293,9 +318,12 @@ const RecipeDetailPage = ({currentUser}) => {
                         <i className={`fa-${liked ? 'solid' : 'regular'} fa-heart`}></i>
                         {likeCount} {likeCount === 1 ? 'Like' : 'Likes'}
                     </button>
-                    <button className='save-btn'>
-                        <i className='fa-regular fa-bookmark'></i>
-                        Save recipe
+                    <button className={`save-btn ${saved ? 'saved' : ''}`}
+                        onClick={handleSave}
+                        disabled={saveLoading}
+                    >
+                        <i className={`fa-${saved ? 'solid' : 'regular'} fa-bookmark`}></i>
+                        {saved ? 'Saved' : 'Save recipe'}
                     </button>
                 </div>
 
@@ -308,7 +336,7 @@ const RecipeDetailPage = ({currentUser}) => {
                         <span className='stat-value'>{recipe.prepTimeMinutes}m</span>
                         <span className='stat-label'>Prep</span>
                     </div>
-                    {recipe.cookTimeMinutes && (
+                    {recipe.cookTimeMinutes > 0 && (
                         <div className='stat'>
                             <span className='stat-value'>{recipe.cookTimeMinutes}m</span>
                              <span className='stat-label'>Cook</span>
@@ -323,7 +351,14 @@ const RecipeDetailPage = ({currentUser}) => {
             <hr className='detail-divider'/>
             <div className="contributor">
                 <div className="contributor-avatar">
-                    {recipe.createdBy?.name?.charAt(0).toUpperCase()}
+                    {recipe.createdBy?.imageUrl ? (
+
+                        <img src={recipe?.createdBy.imageUrl} alt="" />
+                    ) : (
+
+                       <span>{recipe.createdBy?.name?.charAt(0).toUpperCase()}</span>
+                    )}
+               
                 </div>
                 <div className="contributor-info">
                     <span className='contributor-name'>{recipe.createdBy?.fullName}</span>
@@ -335,6 +370,16 @@ const RecipeDetailPage = ({currentUser}) => {
                         })}
                     </span>
                 </div>
+
+                {canEdit && (
+                    <button
+                        className='edit-recipe-btn'
+                        onClick={() => navigate(`/recipes/${recipe.id}/edit`)}
+                    >
+                        <i className='fa-solid fa-pen'></i>
+                        Edit
+                    </button>
+                )}
             </div>
 
             <hr  className='detail-divider'/>
@@ -361,7 +406,7 @@ const RecipeDetailPage = ({currentUser}) => {
 
                 <ul className='ingredients-list'>
                     {recipe.ingredients.map((ing) => (
-                        <li key={ing.ingredientId} className='ingredient-item'>
+                        <li key={ing.id} className='ingredient-item'>
                             <span className='ingredient-bullet'>
                                 <i className='fa-solid fa-circle'></i>
                             </span>
@@ -372,7 +417,7 @@ const RecipeDetailPage = ({currentUser}) => {
                                 )}
                             </span>
                             <span className='ingredient-qty'>
-                                {adjustQuantity(ing.quantity)} {ing.unit}
+                                {formatQuantity(adjustQuantity(ing.quantity), ing.unit)} {formatQuantity(adjustQuantity(ing.quantity), ing.unit) <= 1 ? ing.unit : `${ing.unit}s`}
                             </span>
                         </li>
                     ))}
@@ -587,17 +632,23 @@ const RecipeDetailPage = ({currentUser}) => {
                 <div className="comments-list">
                     {comments.length === 0 && (
                         <p className='no-comments'>
-                            No comments ye. Be first to comment!
+                            No comments yet. Be first to comment!
                         </p>
                     )}
                     {comments.map((comment) => (
                         <div key={comment.id} className='comment'>
                             <div className="comment-avatar">
-                                {comment.userName?.charAt(0).toUpperCase()}
+                                {comment.imageUrl ? (
+
+                                    <img src={comment.imageUrl} alt="pic" />
+                                ) 
+                                : ( <span>{comment.username.charAt(0).toUpperCase()}</span>) 
+                            }
+                                
                             </div>
                             <div className="comment-body">
                                 <div className="comment-meta">
-                                    <span className='comment-name'>{comment.userName}</span>
+                                    <span className='comment-name'>{comment.username}</span>
                                     <span className='comment-time'>
                                         {new Date(comment.createdAt).toLocaleDateString()}
                                     </span>
@@ -654,11 +705,11 @@ const RecipeDetailPage = ({currentUser}) => {
                                                     className='comment-avatar'
                                                     style={{backgroundColor: '#e8903a'}}
                                                 >
-                                                    {reply.userName?.charAt(0).toUpperCase()}
+                                                    {reply.username.charAt(0).toUpperCase()}
                                                 </div>
                                                 <div className="comment-body">
                                                     <div className="comment-meta">
-                                                        <span className='comment-name'>{reply.userName}</span>
+                                                        <span className='comment-name'>{reply.username}</span>
                                                         <span className='comment-time'>
                                                             {new Date(reply.createdAt).toLocaleDateString()}
                                                         </span>

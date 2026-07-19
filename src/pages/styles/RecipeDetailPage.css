@@ -202,7 +202,18 @@
 .save-btn:hover {
   background-color: rgba(199, 91, 42, 0.05);
 }
-
+.save-btn.saved{
+  background-color: var(--spice);
+  color: var(--white);
+  border-color: var(--spice);
+}
+.save-btn.saved:hover{
+  opacity: 0.9;
+}
+.save-btn:disabled{
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 /* ================================
    STATS BAR
 ================================ */
@@ -266,6 +277,12 @@
   color: #ffffff;
   flex-shrink: 0;
 }
+.contributor-avatar img{
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
 
 .contributor-info {
   flex: 1;
@@ -283,6 +300,24 @@
 .contributor-date {
   font-size: 12px;
   color: #888888;
+}
+
+.edit-recipe-btn{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--spice);
+  background-color: rgba(199, 91, 42, 0.08);
+  border: 1px solid var(--spice);
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  flex-shrink: 0;
+}
+.edit-recipe-btn:hover{
+  background-color: var(--spice);
+  color: var(--white);
 }
 
 /* ================================
@@ -736,8 +771,8 @@
 }
 
 .comment-avatar {
-  width: 36px;
-  height: 36px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -745,7 +780,16 @@
   font-size: 12px;
   font-weight: 500;
   color: #ffffff;
+  background-color: #C75B2A;
+  
   flex-shrink: 0;
+}
+.comment-avatar img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
 }
 
 .comment-body {
@@ -862,8 +906,8 @@
 }
 
 .comment.reply .comment-avatar {
-  width: 30px;
-  height: 30px;
+  width: 20px;
+  height: 20px;
   font-size: 11px;
 }
 
@@ -984,7 +1028,7 @@
   }
 
   .detail-page {
-    max-width: 1200px;
+    max-width: 1000px;
     margin: 0 auto;
   }
 
