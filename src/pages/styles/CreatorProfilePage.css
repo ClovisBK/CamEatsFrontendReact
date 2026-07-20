@@ -1,0 +1,15 @@
+.creator-page { padding: 20px 16px 60px; }
+.creator-header { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.creator-avatar { width: 84px; height: 84px; border-radius: 50%; background: #C75B2A; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 500; overflow: hidden; margin-bottom: 12px; }
+.creator-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.creator-name { font-size: 20px; font-weight: 500; color: #1C1C1C; margin-bottom: 6px; }
+.creator-bio { font-size: 14px; color: #555; max-width: 480px; margin-bottom: 12px; }
+.creator-meta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; font-size: 13px; color: #888; margin-bottom: 8px; }
+.creator-meta i { margin-right: 4px; color: #C75B2A; }
+.creator-joined { font-size: 12px; color: #999; }
+.creator-divider { border: none; border-top: 1px solid #F2E8D5; margin: 24px 0; }
+.creator-recipes h2 { font-size: 17px; font-weight: 500; margin-bottom: 14px; }
+.creator-recipes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.creator-empty { color: #888; font-size: 14px; }
+.creator-state { text-align: center; padding: 60px 16px; color: #888; }
+.creator-state--error { color: #C75B2A; }

@@ -16,6 +16,7 @@ import SavedRecipesPage from "./pages/SavedRecipesPage";
 import EditRecipePage from "./pages/EditRecipePage";
 import MyRecipesPage from './pages/MyRecipesPage'
 import ProfilePage from "./pages/ProfilePage";
+import CreatorProfilePage from "./pages/CreatorProfilePage";
 
 
 function App() {
@@ -131,6 +132,7 @@ function App() {
               <Route path="saved-recipes" element={<SavedRecipesPage/>}/>
               <Route path="/my-recipes" element={<MyRecipesPage/>}/>
               <Route path="/profile" element={<ProfilePage/>}/>
+              <Route path="/creator/:id" element={<CreatorProfilePage/>} />
               
             </Routes>
         </main> 

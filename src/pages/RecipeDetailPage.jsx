@@ -381,7 +381,7 @@ const canEdit = currentUser?.id == recipe?.createdBy?.id && hasRole(currentUser,
                 </div>
             </div>
             <hr className='detail-divider'/>
-            <div className="contributor">
+            <div className="contributor" onClick={() => navigate(`/creator/${recipe.createdBy.id}`)} style={{cursor: 'pointer'}}>
                 <div className="contributor-avatar">
                     {recipe.createdBy?.imageUrl ? (
 

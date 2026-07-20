@@ -110,3 +110,13 @@ export const checkIsRecipeSaved = async (recipeId) => {
     const response = await axiosInstance.get(`SavedRecipes/is-saved${recipeId}`);
     return response.data;
 }
+
+export const getPublicProfile = async (userId) => {
+    const response = await axiosInstance.get(`/Auth/profile/${userId}`)
+    return response.data
+}
+
+export const getRecipesByUser = async (userId) => {
+    const response = await axiosInstance.get(`/Recipes/by-user/${userId}`)
+    return response.data
+}
