@@ -160,6 +160,7 @@ const HomePage = ({categories}) => {
                 <Link to="/recipes?sort=latest">Seel all</Link>
             </div>
             <div className="scroll-cards">
+                    
                 {latestRecipes.map((recipe) => (
                     <article
                         key={recipe.id}
@@ -232,9 +233,9 @@ const HomePage = ({categories}) => {
                         <img src={recipe.imageUrl} alt={recipe.name} />
                     </div>
                     <div className="card-body">
-                        <h3>{recipe.name}</h3>
+                        <h3>{truncateText(recipe.name)}</h3>
                         <div className="card-meta">
-                            <span className='card-rating'>★ 4.8</span>
+                            <span className='card-rating'>★ {recipe.rating}</span>
                             <span className='card-time'>40 min</span>
                         </div>
                     </div>

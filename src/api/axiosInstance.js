@@ -1,7 +1,8 @@
 import axios from "axios"
 
 const axiosInstance = axios.create({
-    baseURL: "https://cameats-api.duckdns.org/api"
+    // baseURL: "https://cameats-api.duckdns.org/api"
+    baseURL: "https://localhost:7070/api"
 });
 
 axiosInstance.interceptors.request.use(
