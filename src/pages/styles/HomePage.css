@@ -167,8 +167,8 @@
   transform: translateY(-3px);
 }
 .recipe-card.scroll-card{
-  min-width: 170px;
-  max-width: 170px;
+  min-width: 190px;
+  max-width: 190px;
   flex-shrink: 0;
 }
 .card-image{
