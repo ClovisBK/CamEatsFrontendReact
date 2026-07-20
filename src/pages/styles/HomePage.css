@@ -168,6 +168,7 @@
 }
 .recipe-card.scroll-card{
   min-width: 100px;
+  max-width: 100px;
   flex-shrink: 0;
 }
 .card-image{
@@ -323,6 +324,7 @@
   }
   .recipe-card.scroll-card{
     min-width: 200px;
+    max-width: 200px;
   }
   .recipes-grid{
     grid-template-columns: repeat(3, 1fr);
@@ -358,6 +360,7 @@
   }
   .recipe-card.scroll-card{
     min-width: 220px;
+    max-width: 220px;
   }
   .recipes-grid{
     grid-template-columns: repeat(5, 1fr);

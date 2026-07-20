@@ -43,6 +43,11 @@ const trendingRecipes = [
     },
 ]
 
+const truncateText = (text, maxLength = 20) => {
+    if(!text) return ''
+    return text.length > maxLength ? text.slice(0, maxLength) + '...' : text
+}
+
 const HomePage = ({categories}) => {
 
     const [activeChip, setActiveChip] = useState('');
@@ -165,7 +170,7 @@ const HomePage = ({categories}) => {
                             <img src={recipe.imageUrl} alt={recipe.name} />
                         </div>
                         <div className="card-body">
-                            <h3>{recipe.name}</h3>
+                            <h3>{truncateText(recipe.name)}</h3>
                             <div className="card-meta">
                                 <span className='card-rating'>★ {recipe.averageRating}</span>
                                 <span className='card-time'>{recipe.time}</span>
