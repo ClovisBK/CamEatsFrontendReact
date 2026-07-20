@@ -306,7 +306,7 @@ const canEdit = currentUser?.id == recipe?.createdBy?.id && hasRole(currentUser,
             <div className="detail-hero">
                 <img src={recipe.imageUrl} alt={recipe.name} className='detail-hero-img' />
                 <div className="detail-hero-actions">
-                    <button className='hero-action-btn' aria-label='Share'>
+                    <button className='hero-action-btn' aria-label='Share' onClick={handleShare}>
                         <i className='fa-solid fa-share-nodes'></i>
                     </button>
                 </div>
