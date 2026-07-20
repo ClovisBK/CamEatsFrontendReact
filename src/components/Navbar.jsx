@@ -2,7 +2,7 @@ import React, {useState} from 'react'
 import './styles/Navbar.css'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthPromptModal from './AuthPromtModal'
-import { hasRole } from '../utils/roles'
+
 
 const Navbar = ({onMenuClick, onSearchClick, currentUser}) => {
     const navigate = useNavigate()
@@ -28,15 +28,12 @@ const Navbar = ({onMenuClick, onSearchClick, currentUser}) => {
             <span></span>
         </button>
         <span className='logo'>CamEats</span>
-        {hasRole(currentUser, 'Contributor') && (
 
         <a className='share-btn' href="/create-recipe" onClick={handleShareClick}>
             <i className='fa-solid fa-plus'></i>
             <span className='share-btn-text'>Share recipe</span>
         </a>
-        )
-
-        }
+        
         <div className='navbar-actions'>
             <button className='icon-btn' onClick={onSearchClick} aria-label='Search'>
                 <i className='fa-solid fa-magnifying-glass'></i>

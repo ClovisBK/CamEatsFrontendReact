@@ -19,7 +19,8 @@ axiosInstance.interceptors.request.use(
 axiosInstance.interceptors.response.use(
     (response) => response,
     (error) => {
-        if(error.response?.status === 401){
+        const isLoginRequest = error.config?.url?.includes('Auth/login')
+        if(error.response?.status === 401 && !isLoginRequest){
             localStorage.removeItem('cameats_token')
             localStorage.removeItem('cameats_user')
             window.__cameats_logout?.()
