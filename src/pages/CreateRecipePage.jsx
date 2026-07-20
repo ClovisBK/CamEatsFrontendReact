@@ -625,14 +625,6 @@ export default function CreateRecipePage({ currentUser }) {
 
                   <div className="crp-row-2  qty-unit">
                     <div className="form-field">
-                      <label>Quantity <span className="crp-req">*</span></label>
-                      <div className="input-wrap">
-                        <input type="number" value={row.quantity}
-                          onChange={e => updateIngredientRow(row.rowId, 'quantity', e.target.value)}
-                          placeholder="e.g. 2" min="0" step="any" />
-                      </div>
-                    </div>
-                    <div className="form-field">
                       <label>Unit <span className="crp-req">*</span></label>
                       <div className="input-wrap">
                         <select value={row.unitId}
@@ -643,6 +635,14 @@ export default function CreateRecipePage({ currentUser }) {
                             <option key={u.id} value={u.id}>{u.name}</option>
                           ))}
                         </select>
+                      </div>
+                    </div>
+                    <div className="form-field">
+                      <label>Quantity <span className="crp-req">*</span></label>
+                      <div className="input-wrap">
+                        <input type="number" value={row.quantity}
+                          onChange={e => updateIngredientRow(row.rowId, 'quantity', e.target.value)}
+                          placeholder="e.g. 2" min="0" step="any" />
                       </div>
                     </div>
                   </div>
