@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { getCategories, getIngredients, getUnits, createRecipe } from '../services/recipeService'
 import './styles/CreateRecipePage.css'
 
+
 // Steps for the progress bar
 
 const STEPS = [

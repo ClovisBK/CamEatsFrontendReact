@@ -16,6 +16,7 @@ const RecipeDetailPage = ({currentUser}) => {
     const [comments, setComments] = useState([])
     const [loading, setLoading]  = useState(true)
     const [error, setError] = useState('')
+    const [shareCopied, setShareCopied] = useState(false)
 
 
     // the like state
@@ -115,6 +116,32 @@ const canEdit = currentUser?.id == recipe?.createdBy?.id && hasRole(currentUser,
 
         }finally{
             setSaveLoading(false)
+        }
+    }
+
+    const handleShare = async () => {
+        const shareUrl = window.location.href
+        const shareData = {
+            title: recipe.name,
+            text: `Check out this recipe for ${recipe.name} on CamEats`,
+            url: shareUrl,
+        }
+        if(navigator.share){
+            try{
+                await navigator.share(shareData)
+            }catch(err){
+                if(err.name != 'AbortError'){
+                    console.log('Share failed', err)
+                }
+            }
+            return 
+        }
+        try{
+            await navigator.clipboard.writeText(shareUrl)
+            setShareCopied(true)
+            setTimeout(() => setShareCopied(false), 2000)
+        }catch(err){
+            console.log('Copy failed', err)
         }
     }
 
@@ -283,6 +310,11 @@ const canEdit = currentUser?.id == recipe?.createdBy?.id && hasRole(currentUser,
                         <i className='fa-solid fa-share-nodes'></i>
                     </button>
                 </div>
+                {shareCopied && (
+                    <div className='share-toast'>
+                        <i className='fa-solid fa-check'></i>Link copied
+                    </div>
+                )}
             </div>
             {recipe.videoUrl && (
                 <div className='detail-video'>

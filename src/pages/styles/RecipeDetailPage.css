@@ -64,6 +64,25 @@
   background-color: #ffffff;
 }
 
+.share-toast {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background-color: rgba(28, 28, 28, 0.85);
+  color: #ffffff;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  animation: fadeIn 0.2s ease;
+}
+
+.share-toast i {
+  color: #4CAF50;
+}
+
 /* ================================
    VIDEO
 ================================ */
