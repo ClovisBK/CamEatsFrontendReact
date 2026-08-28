@@ -392,6 +392,7 @@ const canEdit = currentUser?.id == recipe?.createdBy?.id && hasRole(currentUser,
                     )}
                
                 </div>
+                </div>
                 <div className="contributor-info">
                     <span className='contributor-name'>{recipe.createdBy?.fullName}</span>
                     <span className='contributor-date'>
@@ -412,7 +413,7 @@ const canEdit = currentUser?.id == recipe?.createdBy?.id && hasRole(currentUser,
                         Edit
                     </button>
                 )}
-            </div>
+            
 
             <hr  className='detail-divider'/>
 
